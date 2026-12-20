@@ -1,0 +1,30 @@
+import java.util.*;
+class Main{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        s=s.replaceAll("[^A-Za-z0-9]","").toLowerCase();
+        int left=0;
+        int right=s.length()-1;
+        boolean found=true;
+        while(left<right)
+            {
+                if(s.charAt(left)!=s.charAt(right))
+                {
+                    found=false;
+                    break;
+                }
+                left++;
+                right--;
+            }
+        if(found==true)
+        {
+            System.out.print(true);
+        }
+        else
+        {
+            System.out.print(false);
+        }
+    }
+}
