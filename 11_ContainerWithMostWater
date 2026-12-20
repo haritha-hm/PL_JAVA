@@ -1,0 +1,30 @@
+import java.util.*;
+class Main{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            {
+                arr[i]=sc.nextInt();
+            }
+        int maxArea=0;
+        int l=0;
+        int r=n-1;
+        while(l<r){
+            int h=Math.min(arr[l],arr[r]);
+            int w=r-l;
+            maxArea=Math.max(maxArea,h*w);
+            if(arr[l]<arr[r])
+            {
+                l++;
+            }
+            else
+            {
+                r--;
+            }
+        }
+        System.out.print(maxArea);
+    }
+}
