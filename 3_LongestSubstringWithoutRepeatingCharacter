@@ -1,0 +1,22 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        int start=0;
+        int max=0;
+        HashSet<Character>set=new HashSet<>();
+        for(int end=0;end<s.length();end++)
+            {
+                if(set.contains(s.charAt(end)))
+                {
+                    set.remove(s.charAt(start));
+                    start++;
+                }
+                set.add(s.charAt(end));
+                int len=end-start+1;
+                max=Math.max(max,len);
+            }
+        System.out.print(max);
+    }
+}
